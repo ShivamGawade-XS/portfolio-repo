@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ═══ PRIMARY META ═══════════════════════════════════════ -->
+  <title>Shivam Gawade — Architect of Worlds</title>
+  <meta name="description" content="Shivam Gawade — ECE Student, Founder of CodeHive (700+ members), Cybersecurity & AI Enthusiast. Building from Goa, India." />
+  <meta name="author" content="Shivam Gawade" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#020409" />
+
+  <!-- ═══ SECURITY META ═══════════════════════════════════════
+    CSP is primary enforced via vercel.json headers.
+    This meta tag is a fallback for environments that
+    don't support header-level CSP (e.g. file:// previews).
+    Note: meta CSP does NOT support report-uri or frame-ancestors.
+    Those only work in HTTP headers (vercel.json handles them).
+  ══════════════════════════════════════════════════════════ -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self';
+                 script-src 'self' https://cdnjs.cloudflare.com https://unpkg.com 'unsafe-inline';
+                 style-src 'self' https://fonts.googleapis.com 'unsafe-inline';
+                 font-src 'self' https://fonts.gstatic.com;
+                 img-src 'self' data: https:;
+                 connect-src 'self';
+                 frame-src 'none';
+                 object-src 'none';
+                 base-uri 'self';" />
+
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-Frame-Options" content="DENY" />
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+
+  <!-- ═══ OPEN GRAPH / SOCIAL ════════════════════════════════ -->
+  <meta property="og:title"       content="Shivam Gawade — Architect of Worlds" />
+  <meta property="og:description" content="ECE Student · Founder of CodeHive · Cybersecurity & AI Enthusiast from Goa, India." />
+  <meta property="og:type"        content="website" />
+  <!--
+    ASSET PLACEHOLDER: OG Image
+    1. Create a 1200x630px image and save to /assets/og-image.jpg
+    2. Update this URL to your actual deployed domain:
+    <meta property="og:image" content="https://shivamgawade.vercel.app/assets/og-image.jpg" />
+    <meta property="og:url"   content="https://shivamgawade.vercel.app" />
+  -->
+  <meta property="og:image"       content="/assets/og-image.jpg" />
+  <meta property="og:site_name"   content="Shivam Gawade" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Shivam Gawade — Architect of Worlds" />
+  <meta name="twitter:description" content="ECE Student · Founder of CodeHive · Cybersecurity & AI from Goa." />
+  <meta name="twitter:image"       content="/assets/og-image.jpg" />
+
+  <!-- ═══ CANONICAL ══════════════════════════════════════════ -->
+  <!--
+    ASSET PLACEHOLDER: Canonical URL
+    Replace with your actual deployed domain:
+    <link rel="canonical" href="https://shivamgawade.vercel.app" />
+  -->
+  <link rel="canonical" href="https://shivamgawade.vercel.app" />
+
+  <!-- ═══ FAVICON ════════════════════════════════════════════ -->
+  <!--
+    ASSET PLACEHOLDER: Favicon
+    1. Generate favicon at: https://realfavicongenerator.net
+    2. Place files in /assets/favicon/
+    3. Uncomment below:
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+    <link rel="manifest" href="/assets/favicon/site.webmanifest" />
+  -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⬡</text></svg>" />
+
+  <!-- ═══ FONTS ═══════════════════════════════════════════════
+    NOTE: Google Fonts is loaded without SRI because the response
+    is dynamic (varies by browser UA). This is an acceptable
+    trade-off. The actual font files served by fonts.gstatic.com
+    are immutable and content-addressed.
+  ══════════════════════════════════════════════════════════ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,300;0,400;0,700;1,400&display=swap"
+        referrerpolicy="no-referrer" />
+
+  <!-- ═══ SECURITY.JS — LOAD FIRST ═══════════════════════════
+    Must load before all other scripts.
+    Runs frame-breaker, URL guard, and sets up Security API.
+  ══════════════════════════════════════════════════════════ -->
+  <script src="security.js"></script>
+
+  <!-- ═══ CDN LIBRARIES WITH SRI ═════════════════════════════
+    SRI (Subresource Integrity) — each script has a sha384 hash.
+    If the CDN serves a tampered file, the browser BLOCKS it.
+
+    ────────────────────────────────────────────────────────
+    IMPORTANT: Run ./generate-sri.sh to get real hashes.
+    Replace the integrity="sha384-REPLACE_WITH_REAL_HASH"
+    placeholders below with actual computed values.
+
+    Why? SRI hashes must match the EXACT file bytes.
+    Pre-computed hashes go stale if CDN updates the file.
+    Always verify after dependency updates.
+    ────────────────────────────────────────────────────────
+  -->
+
+  <!-- Three.js r128 -->
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+    integrity="sha384-REPLACE_WITH_REAL_HASH_run_generate-sri.sh"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"></script>
+
+  <!-- GSAP 3.12.2 -->
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"
+    integrity="sha384-REPLACE_WITH_REAL_HASH_run_generate-sri.sh"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"></script>
+
+  <!-- GSAP ScrollTrigger 3.12.2 -->
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"
+    integrity="sha384-REPLACE_WITH_REAL_HASH_run_generate-sri.sh"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"></script>
+
+  <!-- Lenis smooth scroll 1.1.14 -->
+  <script
+    src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"
+    integrity="sha384-REPLACE_WITH_REAL_HASH_run_generate-sri.sh"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"></script>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Preload critical assets -->
+  <link rel="preload" href="script.js"   as="script" />
+  <link rel="preload" href="security.js" as="script" />
+
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     CURSOR
+════════════════════════════════════════════════════════ -->
+<div id="cursor" role="presentation" aria-hidden="true">
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div id="cursor-text"></div>
+</div>
+
+<div id="comet-trail" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     SKIP NAV (Accessibility)
+════════════════════════════════════════════════════════ -->
+<a href="#hero" class="skip-nav">Skip to main content</a>
+
+<!-- ═══════════════════════════════════════════════════════
+     LOADER
+════════════════════════════════════════════════════════ -->
+<div id="loader" role="status" aria-live="polite" aria-label="Loading portfolio">
+  <canvas id="loader-canvas" aria-hidden="true"></canvas>
+  <div id="loader-content">
+    <div id="loader-brand" aria-hidden="true">SG_</div>
+    <div id="loader-log" aria-hidden="true">
+      <div class="log-line" data-delay="0">&gt; SCANNING NEURAL PATHWAYS...</div>
+      <div class="log-line" data-delay="0.4">&gt; CALIBRATING COSMIC COORDINATES...</div>
+      <div class="log-line" data-delay="0.9">&gt; LOADING UNIVERSE v2.026...</div>
+      <div class="log-line" data-delay="1.4">&gt; ARCHITECT FOUND. INITIALIZING...</div>
+    </div>
+    <div id="loader-bar-wrap" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+      <div id="loader-bar"></div>
+      <span id="loader-pct" aria-live="polite">000%</span>
+    </div>
+  </div>
+</div>
+
+<div id="scroll-progress" role="progressbar" aria-label="Page scroll progress" aria-valuemin="0" aria-valuemax="100"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     NAV
+════════════════════════════════════════════════════════ -->
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <a href="#hero" class="nav-logo magnetic" aria-label="Shivam Gawade — Home">SG_</a>
+  <div class="nav-links" role="list">
+    <a href="#about"      class="nav-link magnetic" role="listitem">./about</a>
+    <a href="#experience" class="nav-link magnetic" role="listitem">./missions</a>
+    <a href="#projects"   class="nav-link magnetic" role="listitem">./worlds</a>
+    <a href="#skills"     class="nav-link magnetic" role="listitem">./arsenal</a>
+    <a href="#contact"    class="nav-link magnetic" role="listitem">./contact</a>
+  </div>
+  <!--
+    SECURITY NOTE: data-contact="email-cta" triggers Security.js
+    to decode and inject the mailto href only on click.
+    The raw email is NOT in the href attribute.
+  -->
+  <a href="#contact"
+     class="nav-cta magnetic btn-primary"
+     data-contact="email-cta"
+     aria-label="Contact Shivam">TRANSMIT ↗</a>
+  <button class="nav-burger" id="burger" aria-label="Toggle mobile menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Mobile navigation" aria-modal="true">
+  <a href="#about">./about</a>
+  <a href="#experience">./missions</a>
+  <a href="#projects">./worlds</a>
+  <a href="#skills">./arsenal</a>
+  <a href="#certs">./credentials</a>
+  <a href="#contact">./contact</a>
+</div>
+
+<!-- Three.js background canvas -->
+<canvas id="space-canvas" aria-hidden="true"></canvas>
+
+<!-- ═══════════════════════════════════════════════════════
+     MAIN CONTENT
+════════════════════════════════════════════════════════ -->
+<main id="main-content">
+
+<!-- ████ CHAPTER 0 — HERO ████ -->
+<section id="hero" aria-label="Introduction">
+  <div class="chapter-label" data-chapter="CHAPTER 0">THE SIGNAL</div>
+
+  <div id="hero-narrative" aria-hidden="true">
+    <p>From the coast of Goa, a signal emerged into the digital cosmos.</p>
+  </div>
+
+  <div id="hero-center">
+    <canvas id="particle-name-canvas"
+            role="img"
+            aria-label="Shivam Gawade — particle name animation"></canvas>
+    <!-- Accessible text fallback (visually hidden) -->
+    <h1 class="sr-only">Shivam Gawade</h1>
+
+    <div id="hero-subtitle" aria-label="Role: Engineer, Builder, Hacker, Founder">
+      <span class="typing-text" data-text="Engineer · Builder · Hacker · Founder"></span>
+      <span class="typing-cursor" aria-hidden="true">|</span>
+    </div>
+  </div>
+
+  <div id="hero-stats" aria-label="Key statistics">
+    <div class="hstat">
+      <div class="hstat-num" data-target="700" data-suffix="+" aria-label="700 plus community members">0</div>
+      <div class="hstat-label">Community Members</div>
+    </div>
+    <div class="hstat-divider" aria-hidden="true"></div>
+    <div class="hstat">
+      <div class="hstat-num" data-target="8" data-suffix=".4" aria-label="8.4 CGPA">0</div>
+      <div class="hstat-label">CGPA / 10</div>
+    </div>
+    <div class="hstat-divider" aria-hidden="true"></div>
+    <div class="hstat">
+      <div class="hstat-num" data-target="7" data-suffix="" aria-label="7 certifications">0</div>
+      <div class="hstat-label">Certifications</div>
+    </div>
+    <div class="hstat-divider" aria-hidden="true"></div>
+    <div class="hstat">
+      <div class="hstat-num" data-target="4" data-suffix="" aria-label="4 hackathons">0</div>
+      <div class="hstat-label">Hackathons</div>
+    </div>
+  </div>
+
+  <div id="hero-cta">
+    <a href="#projects" class="btn-primary magnetic">EXPLORE WORLDS ↓</a>
+    <a href="#contact"  class="btn-ghost  magnetic">TRANSMIT SIGNAL</a>
+  </div>
+
+  <div id="hero-location" aria-label="Location: Pernem, Goa, India. Open to Remote">
+    <span class="ping" aria-hidden="true"></span>
+    <span>Pernem, Goa, India — Open to Remote</span>
+  </div>
+
+  <div id="scroll-hint" aria-hidden="true">
+    <div class="scroll-line"></div>
+    <span>scroll to begin journey</span>
+  </div>
+</section>
+
+<!-- ████ CHAPTER I — ABOUT ████ -->
+<section id="about" aria-label="About Shivam Gawade">
+  <div class="chapter-label" data-chapter="CHAPTER I">THE ARCHITECT</div>
+  <div class="section-narrative reveal-text">
+    "Before the worlds were built, there was a mind that imagined them."
+  </div>
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="hex-frame" id="hex-frame" aria-hidden="true">
+        <!--
+          ASSET PLACEHOLDER: Profile Photo
+          To add your photo:
+          1. Save photo as /assets/photo.jpg (min 400x400px, square)
+          2. Replace the hex-initials div below with:
+             <img src="assets/photo.jpg"
+                  alt="Shivam Gawade"
+                  loading="lazy"
+                  decoding="async"
+                  width="180" height="180"
+                  style="width:100%;height:100%;object-fit:cover;" />
+        -->
+        <div class="hex-inner">
+          <span class="hex-initials">SG</span>
+          <div class="hex-glow"></div>
+        </div>
+        <div class="hex-ring ring-1"><span class="ring-dot"></span></div>
+        <div class="hex-ring ring-2"><span class="ring-dot"></span></div>
+        <div class="hex-ring ring-3"><span class="ring-dot"></span></div>
+      </div>
+      <div class="about-status" aria-live="polite">
+        <span class="radar-ping" aria-hidden="true"></span>
+        <span class="status-text">Open to Opportunities</span>
+      </div>
+      <div class="floating-tags" aria-label="Areas of expertise">
+        <div class="ftag" style="--d:0s">Cybersecurity</div>
+        <div class="ftag" style="--d:0.3s">AI / ML</div>
+        <div class="ftag" style="--d:0.6s">Web Dev</div>
+        <div class="ftag" style="--d:0.9s">Community</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <h2 class="reveal-line">Who is <em>Shivam?</em></h2>
+      <p class="about-para reveal-para">
+        I'm a second-year <strong>Electronics and Computer Engineering</strong> student
+        at Agnel Institute of Technology and Design, Goa — CGPA 8.4. I don't just
+        consume technology. I architect ecosystems with it.
+      </p>
+      <p class="about-para reveal-para">
+        I founded <strong>CodeHive</strong> — a 700+ member community where learners,
+        developers, and innovators build together. I also lead <strong>The Matrix
+        Prime</strong>, a student technical team. Learning happens fastest when
+        you're building something real.
+      </p>
+      <p class="about-para reveal-para">
+        My space spans <strong>cybersecurity, AI, web development, data analytics,
+        UI/UX, and core electronics</strong>. Three Lenovo LEAP internships
+        (AI · Data · Web) gave me the scar tissue of real-world problem solving.
+      </p>
+      <div class="about-cards">
+        <div class="acard tilt-card">
+          <span class="acard-key">Location</span>
+          <span class="acard-val">Pernem, Goa 403527</span>
+        </div>
+        <div class="acard tilt-card">
+          <span class="acard-key">University</span>
+          <span class="acard-val">AITD · Goa University</span>
+        </div>
+        <!--
+          SECURITY: Email and phone are NOT rendered here.
+          They are decoded by security.js only on hover/click.
+          See data-contact attributes in the contact section.
+        -->
+        <div class="acard tilt-card">
+          <span class="acard-key">Email</span>
+          <span class="acard-val" id="about-email-display">[ hover contact section ]</span>
+        </div>
+        <div class="acard tilt-card">
+          <span class="acard-key">Phone</span>
+          <span class="acard-val" id="about-phone-display">[ hover contact section ]</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ████ CHAPTER II — EXPERIENCE ████ -->
+<section id="experience" aria-label="Work experience and missions">
+  <div class="chapter-label" data-chapter="CHAPTER II">THE MISSIONS</div>
+  <div class="section-narrative reveal-text">
+    "Every great architect has left fingerprints on the cosmos."
+  </div>
+  <div id="exp-outer">
+    <div id="exp-track">
+      <article class="exp-card tilt-card" aria-label="Founder at CodeHive">
+        <div class="exp-num" aria-hidden="true">01</div>
+        <div class="exp-icon" aria-hidden="true">⬡</div>
+        <div class="exp-badge">Founder · Remote · Jan 2026–Present</div>
+        <h3 class="exp-role">Community Lead</h3>
+        <div class="exp-company">CodeHive</div>
+        <p class="exp-desc">Founded and lead a 700+ member collaborative tech community. Built structured spaces for programming, cybersecurity, web dev, and emerging tech — from beginners to startup builders.</p>
+        <div class="exp-tags" aria-label="Skills used">
+          <span>Community</span><span>Leadership</span><span>Growth</span>
+        </div>
+        <div class="exp-glow" aria-hidden="true"></div>
+      </article>
+      <article class="exp-card tilt-card" aria-label="Founder at The Matrix Prime">
+        <div class="exp-num" aria-hidden="true">02</div>
+        <div class="exp-icon" aria-hidden="true">◈</div>
+        <div class="exp-badge">Founder · Part-time · Dec 2025–Present</div>
+        <h3 class="exp-role">Technical Founder</h3>
+        <div class="exp-company">The Matrix Prime</div>
+        <p class="exp-desc">Founded a student-led technical team focused on hands-on project builds, peer mentoring, and exposure to emerging tech. Transformed theory into practice through coordinated team efforts.</p>
+        <div class="exp-tags" aria-label="Skills used">
+          <span>Start-up</span><span>Mentoring</span><span>Projects</span>
+        </div>
+        <div class="exp-glow" aria-hidden="true"></div>
+      </article>
+      <article class="exp-card tilt-card" aria-label="Technology Intern at Lenovo">
+        <div class="exp-num" aria-hidden="true">03</div>
+        <div class="exp-icon" aria-hidden="true">▲</div>
+        <div class="exp-badge">Intern · Remote · Jul–Aug 2025</div>
+        <h3 class="exp-role">Technology Intern</h3>
+        <div class="exp-company">Lenovo × BharatCares</div>
+        <p class="exp-desc">8-week LEAP NextGen Scholar program. Delivered three outcome-oriented projects across Artificial Intelligence, Data Analytics, and Web Development under a CSR initiative backed by Lenovo and Directorate of Higher Education, Goa.</p>
+        <div class="exp-tags" aria-label="Skills used">
+          <span>AI</span><span>Data</span><span>Web</span><span>Lenovo</span>
+        </div>
+        <div class="exp-glow" aria-hidden="true"></div>
+      </article>
+    </div>
+    <div class="exp-dots" role="tablist" aria-label="Experience navigation">
+      <span class="edot active" data-i="0" role="tab" aria-selected="true"  aria-label="CodeHive"></span>
+      <span class="edot"        data-i="1" role="tab" aria-selected="false" aria-label="Matrix Prime"></span>
+      <span class="edot"        data-i="2" role="tab" aria-selected="false" aria-label="Lenovo"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ████ CHAPTER III — PROJECTS ████ -->
+<section id="projects" aria-label="Projects — The Worlds">
+  <div class="chapter-label" data-chapter="CHAPTER III">THE WORLDS</div>
+  <div class="section-narrative reveal-text">
+    "He didn't just write code — he built realities from scratch."
+  </div>
+  <div class="projects-grid">
+
+    <article class="proj-card tilt-card" data-index="01" aria-label="AI Career Guidance Platform">
+      <div class="proj-front">
+        <div class="proj-icon" aria-hidden="true">🤖</div>
+        <div class="proj-num-bg" aria-hidden="true">01</div>
+        <h3 class="proj-title">AI Career Guidance Platform</h3>
+        <p class="proj-short">AI-powered matching of user profiles to career paths & job roles</p>
+        <div class="proj-hint" aria-hidden="true">hover to explore →</div>
+      </div>
+      <div class="proj-back">
+        <h3>AI Career Platform</h3>
+        <p>Applied AI to analyze user profiles and recommend career paths and job roles. Built during Lenovo LEAP internship. Outcome-oriented ML pipeline with user-facing interface.</p>
+        <div class="proj-stack"><span>Python</span><span>AI/ML</span><span>NLP</span></div>
+        <!--
+          ASSET PLACEHOLDER: Project link
+          Replace href with actual GitHub repo or live URL
+        -->
+        <a href="https://github.com/ShivamGawade-XS"
+           class="proj-link"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="View AI Career Platform on GitHub">VIEW PROJECT ↗</a>
+      </div>
+    </article>
+
+    <article class="proj-card tilt-card" data-index="02" aria-label="Goa Tourism Dashboard">
+      <div class="proj-front">
+        <div class="proj-icon" aria-hidden="true">📊</div>
+        <div class="proj-num-bg" aria-hidden="true">02</div>
+        <h3 class="proj-title">Goa Tourism Dashboard</h3>
+        <p class="proj-short">Interactive Tableau analytics on real Goa tourism datasets</p>
+        <div class="proj-hint" aria-hidden="true">hover to explore →</div>
+      </div>
+      <div class="proj-back">
+        <h3>Goa Tourism Dashboard</h3>
+        <p>Built data dashboards visualizing tourism trends, seasonal patterns, and geographic insights using real Goa datasets. Clean, decision-ready analytics for stakeholders.</p>
+        <div class="proj-stack"><span>Tableau</span><span>Excel</span><span>Analytics</span></div>
+        <a href="https://github.com/ShivamGawade-XS" class="proj-link" target="_blank" rel="noopener noreferrer">VIEW PROJECT ↗</a>
+      </div>
+    </article>
+
+    <article class="proj-card tilt-card" data-index="03" aria-label="SCAS Smart Attendance System">
+      <div class="proj-front">
+        <div class="proj-icon" aria-hidden="true">🏫</div>
+        <div class="proj-num-bg" aria-hidden="true">03</div>
+        <h3 class="proj-title">SCAS — Smart Attendance</h3>
+        <p class="proj-short">Full-stack classroom attendance management system</p>
+        <div class="proj-hint" aria-hidden="true">hover to explore →</div>
+      </div>
+      <div class="proj-back">
+        <h3>Smart Classroom Attendance</h3>
+        <p>Full-stack web-based attendance management with clean UI, secure database integration, and digital records. Built under Web Design coursework with production-quality architecture.</p>
+        <div class="proj-stack"><span>PHP</span><span>MySQL</span><span>HTML</span><span>JS</span></div>
+        <a href="https://github.com/ShivamGawade-XS" class="proj-link" target="_blank" rel="noopener noreferrer">VIEW PROJECT ↗</a>
+      </div>
+    </article>
+
+    <article class="proj-card tilt-card" data-index="04" aria-label="InvestPro UI/UX Design">
+      <div class="proj-front">
+        <div class="proj-icon" aria-hidden="true">💰</div>
+        <div class="proj-num-bg" aria-hidden="true">04</div>
+        <h3 class="proj-title">InvestPro — UI/UX Design</h3>
+        <p class="proj-short">Complete investment platform interface in Figma</p>
+        <div class="proj-hint" aria-hidden="true">hover to explore →</div>
+      </div>
+      <div class="proj-back">
+        <h3>InvestPro Platform</h3>
+        <p>Designed a complete investment platform interface in Figma. Focused on financial UX clarity, visual hierarchy, information architecture and user flow optimization.</p>
+        <div class="proj-stack"><span>Figma</span><span>UI/UX</span><span>Prototyping</span></div>
+        <a href="https://github.com/ShivamGawade-XS" class="proj-link" target="_blank" rel="noopener noreferrer">VIEW PROJECT ↗</a>
+      </div>
+    </article>
+
+    <article class="proj-card tilt-card" data-index="05" aria-label="Smart Proximity Alert System">
+      <div class="proj-front">
+        <div class="proj-icon" aria-hidden="true">📡</div>
+        <div class="proj-num-bg" aria-hidden="true">05</div>
+        <h3 class="proj-title">Smart Proximity Alert</h3>
+        <p class="proj-short">Arduino-based sensor detection system with alerts</p>
+        <div class="proj-hint" aria-hidden="true">hover to explore →</div>
+      </div>
+      <div class="proj-back">
+        <h3>Proximity Alert System</h3>
+        <p>Arduino Uno-based system with sensor integration, proximity detection logic, and real-time alert mechanisms. Custom firmware for embedded hardware control.</p>
+        <div class="proj-stack"><span>Arduino</span><span>C++</span><span>Electronics</span></div>
+        <a href="https://github.com/ShivamGawade-XS" class="proj-link" target="_blank" rel="noopener noreferrer">VIEW PROJECT ↗</a>
+      </div>
+    </article>
+
+    <article class="proj-card tilt-card" data-index="06" aria-label="3-Band Audio Equalizer">
+      <div class="proj-front">
+        <div class="proj-icon" aria-hidden="true">🎵</div>
+        <div class="proj-num-bg" aria-hidden="true">06</div>
+        <h3 class="proj-title">3-Band Audio Equalizer</h3>
+        <p class="proj-short">Analog EQ using LM324 op-amps with KiCAD PCB design</p>
+        <div class="proj-hint" aria-hidden="true">hover to explore →</div>
+      </div>
+      <div class="proj-back">
+        <h3>Analog Audio Equalizer</h3>
+        <p>Designed a 3-band analog EQ using LM324 op-amps. Studied frequency response and analog signal processing concepts. PCB layout completed using KiCAD with full schematic capture.</p>
+        <div class="proj-stack"><span>KiCAD</span><span>LM324</span><span>Analog</span></div>
+        <a href="https://github.com/ShivamGawade-XS" class="proj-link" target="_blank" rel="noopener noreferrer">VIEW PROJECT ↗</a>
+      </div>
+    </article>
+
+    <article class="proj-card tilt-card" data-index="07" aria-label="Responsive Multimedia Webpage">
+      <div class="proj-front">
+        <div class="proj-icon" aria-hidden="true">🌐</div>
+        <div class="proj-num-bg" aria-hidden="true">07</div>
+        <h3 class="proj-title">Responsive Multimedia Page</h3>
+        <p class="proj-short">Modern responsive web interface built from scratch</p>
+        <div class="proj-hint" aria-hidden="true">hover to explore →</div>
+      </div>
+      <div class="proj-back">
+        <h3>Multimedia Webpage</h3>
+        <p>Designed and developed a responsive, user-friendly web interface using vanilla HTML5, CSS3, and JavaScript. Mobile-first with modern layout techniques and media integration.</p>
+        <div class="proj-stack"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+        <a href="https://github.com/ShivamGawade-XS" class="proj-link" target="_blank" rel="noopener noreferrer">VIEW PROJECT ↗</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ████ CHAPTER IV — SKILLS ████ -->
+<section id="skills" aria-label="Skills constellation">
+  <div class="chapter-label" data-chapter="CHAPTER IV">THE ARSENAL</div>
+  <div class="section-narrative reveal-text">
+    "Every star in his constellation has a purpose."
+  </div>
+  <canvas id="constellation-canvas" role="img" aria-label="Interactive skill constellation map"></canvas>
+  <div id="skill-tooltip" role="tooltip" aria-live="polite"></div>
+  <div class="skill-legend" aria-label="Skill category legend">
+    <div class="legend-item"><span class="legend-dot" style="background:#00f5ff" aria-hidden="true"></span> Cybersecurity</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#39ff14" aria-hidden="true"></span> AI &amp; Data</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#7b2fff" aria-hidden="true"></span> Development</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#ff6b35" aria-hidden="true"></span> Electronics</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#ff3b8b" aria-hidden="true"></span> Tools &amp; Leadership</div>
+  </div>
+</section>
+
+<!-- ████ CHAPTER V — CERTS ████ -->
+<section id="certs" aria-label="Certifications">
+  <div class="chapter-label" data-chapter="CHAPTER V">COSMIC CREDENTIALS</div>
+  <div class="section-narrative reveal-text">
+    "Proof stamped across the cosmos — every badge a battle won."
+  </div>
+  <div class="certs-honeycomb">
+    <article class="cert-patch tilt-card" aria-label="API Security Certified Associate by Wallarm">
+      <div class="patch-front"><div class="patch-ring" aria-hidden="true"></div><div class="patch-issuer">Wallarm</div><div class="patch-icon" aria-hidden="true">🛡️</div><div class="patch-title">API Security Certified Associate</div><div class="patch-date">Feb 2026</div></div>
+      <div class="patch-back"><div class="patch-skills">API Security · OWASP Top 10 · OAuth 2.0 · JWT · Vulnerability Assessment</div><div class="patch-id">ID: Wallarm API-Sec</div></div>
+    </article>
+    <article class="cert-patch tilt-card" aria-label="Vista Equity Partners AI in Action by Forage">
+      <div class="patch-front"><div class="patch-ring" aria-hidden="true"></div><div class="patch-issuer">Forage</div><div class="patch-icon" aria-hidden="true">🌐</div><div class="patch-title">Vista Equity — AI in Action</div><div class="patch-date">Feb 2026</div></div>
+      <div class="patch-back"><div class="patch-skills">Prompt Engineering · AI Dev · Risk Assessment · Strategic Thinking</div><div class="patch-id">ID: soamNR8GZaQqSjNMQ</div></div>
+    </article>
+    <article class="cert-patch tilt-card" aria-label="Deloitte Cyber Job Simulation">
+      <div class="patch-front"><div class="patch-ring" aria-hidden="true"></div><div class="patch-issuer">Forage</div><div class="patch-icon" aria-hidden="true">🔐</div><div class="patch-title">Deloitte Cyber Simulation</div><div class="patch-date">Jan 2026</div></div>
+      <div class="patch-back"><div class="patch-skills">Cybersecurity · Threat Analysis · Security Operations</div><div class="patch-id">ID: BTExAzeGLrdZiqKY</div></div>
+    </article>
+    <article class="cert-patch tilt-card" aria-label="Deloitte Technology Job Simulation">
+      <div class="patch-front"><div class="patch-ring" aria-hidden="true"></div><div class="patch-issuer">Forage</div><div class="patch-icon" aria-hidden="true">💻</div><div class="patch-title">Deloitte Tech Simulation</div><div class="patch-date">Jan 2026</div></div>
+      <div class="patch-back"><div class="patch-skills">Python · Software Dev · Data Structures · Planning</div><div class="patch-id">ID: Uxw6Y9Luc2ZLn6u</div></div>
+    </article>
+    <article class="cert-patch tilt-card" aria-label="International Ideathon 2026 Achievement">
+      <div class="patch-front"><div class="patch-ring" aria-hidden="true"></div><div class="patch-issuer">CareerPrep AI</div><div class="patch-icon" aria-hidden="true">🚀</div><div class="patch-title">Ideathon 2026 Achievement</div><div class="patch-date">Feb 2026</div></div>
+      <div class="patch-back"><div class="patch-skills">AI · Innovation · Critical Thinking · Design Thinking</div><div class="patch-id">CERT-6974f30d</div></div>
+    </article>
+    <article class="cert-patch tilt-card" aria-label="ChatGPT for Everyone by GUVI">
+      <div class="patch-front"><div class="patch-ring" aria-hidden="true"></div><div class="patch-issuer">GUVI</div><div class="patch-icon" aria-hidden="true">🤖</div><div class="patch-title">ChatGPT for Everyone</div><div class="patch-date">Feb 2026</div></div>
+      <div class="patch-back"><div class="patch-skills">Generative AI · Prompt Engineering · NLP · ChatGPT</div><div class="patch-id">ID: 6TD0771o73w44Hh191</div></div>
+    </article>
+    <article class="cert-patch tilt-card" aria-label="Blockchain and Solidity Workshop by Unstop">
+      <div class="patch-front"><div class="patch-ring" aria-hidden="true"></div><div class="patch-issuer">Unstop</div><div class="patch-icon" aria-hidden="true">⛓️</div><div class="patch-title">Blockchain &amp; Solidity</div><div class="patch-date">Feb 2026</div></div>
+      <div class="patch-back"><div class="patch-skills">Blockchain · Solidity · Web3 · Smart Contracts</div><div class="patch-id">ID: 165370747</div></div>
+    </article>
+  </div>
+</section>
+
+<!-- ████ CHAPTER VI — ACHIEVEMENTS ████ -->
+<section id="achievements" aria-label="Achievements — Battles Won">
+  <div class="chapter-label" data-chapter="CHAPTER VI">BATTLES WON</div>
+  <div class="section-narrative reveal-text">
+    "He stepped into arenas where the odds were thousands to one. He stayed."
+  </div>
+  <canvas id="radar-canvas" aria-hidden="true"></canvas>
+  <div class="ach-terminal" role="log" aria-label="Achievement log">
+    <div class="terminal-header" aria-hidden="true">
+      <span class="t-dot" style="background:#ff5f57"></span>
+      <span class="t-dot" style="background:#ffbd2e"></span>
+      <span class="t-dot" style="background:#28c840"></span>
+      <span class="t-title">mission_log.sh — SHIVAM_GAWADE</span>
+    </div>
+    <div class="terminal-body">
+      <div class="ach-line" data-delay="0">
+        <span class="ach-prefix">[UNLOCKED]</span>
+        <span class="ach-content"><strong>International Ideathon 2026</strong> — Competed globally. Presented AI-powered multilingual civic complaint assistant to international judges.</span>
+      </div>
+      <div class="ach-line" data-delay="0.2">
+        <span class="ach-prefix">[ELITE]</span>
+        <span class="ach-content"><strong>Elite Hack 1.0 — Global Hackathon</strong> — Competed among <strong>7,500+ participants</strong> worldwide. Organized by Elite Coders.</span>
+      </div>
+      <div class="ach-line" data-delay="0.4">
+        <span class="ach-prefix">[FINALIST]</span>
+        <span class="ach-content"><strong>Technothon — Aayam 2026 (Final Round)</strong> — Reached the national final at <strong>NIT Agartala</strong>. One of the top teams in India.</span>
+      </div>
+      <div class="ach-line" data-delay="0.6">
+        <span class="ach-prefix">[TOP 60]</span>
+        <span class="ach-content"><strong>Hacknovate 7.0</strong> — Shortlisted in the <strong>top 60 nationally</strong> from hundreds of competing teams.</span>
+      </div>
+      <div class="ach-line" data-delay="0.8">
+        <span class="ach-prefix">[FOUNDED]</span>
+        <span class="ach-content"><strong>CodeHive: 0 → 700+ members</strong> — Built a thriving tech community from scratch as a second-year undergraduate.</span>
+      </div>
+      <div class="ach-cursor" aria-hidden="true">█</div>
+    </div>
+  </div>
+</section>
+
+<!-- ████ CHAPTER VII — EDUCATION ████ -->
+<section id="education" aria-label="Education — The Origin">
+  <div class="chapter-label" data-chapter="CHAPTER VII">THE ORIGIN</div>
+  <div class="section-narrative reveal-text">
+    "Every signal has a source. This is where the frequency began."
+  </div>
+  <div class="edu-hologram reveal">
+    <div class="edu-grid-lines" aria-hidden="true"></div>
+    <div class="edu-content">
+      <div class="edu-badge">B.E. — Electronics &amp; Computer Engineering</div>
+      <h2 class="edu-institute">Agnel Institute of Technology and Design</h2>
+      <div class="edu-sub">Affiliated to Goa University · Pernem, Goa</div>
+      <div class="edu-gauges">
+        <div class="gauge-wrap">
+          <svg class="gauge-svg" viewBox="0 0 120 70" role="img" aria-label="CGPA gauge: 8.4 out of 10">
+            <path class="gauge-bg"   d="M 10 65 A 55 55 0 0 1 110 65" />
+            <path class="gauge-fill cgpa-arc" d="M 10 65 A 55 55 0 0 1 110 65" stroke-dasharray="0 173" />
+            <text x="60" y="58" class="gauge-num" id="cgpa-display">0</text>
+            <text x="60" y="70" class="gauge-label">CGPA</text>
+          </svg>
+        </div>
+        <div class="edu-divider-v" aria-hidden="true"></div>
+        <div class="edu-meta-col">
+          <div class="edu-meta-item"><span class="edu-meta-val">2024</span><span class="edu-meta-key">Enrolled</span></div>
+          <div class="edu-meta-item"><span class="edu-meta-val">2028</span><span class="edu-meta-key">Graduation</span></div>
+          <div class="edu-meta-item"><span class="edu-meta-val">2nd</span><span class="edu-meta-key">Year</span></div>
+        </div>
+      </div>
+      <div class="edu-progress-bar" aria-label="Academic progress: 2nd of 4 years — 50%">
+        <div class="epb-label"><span>Academic Progress</span><span>2nd of 4 years</span></div>
+        <div class="epb-track"><div class="epb-fill" data-width="50%"></div></div>
+      </div>
+    </div>
+    <div class="edu-scan-line" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ████ CHAPTER VIII — CONTACT ████ -->
+<section id="contact" aria-label="Contact — The Transmission">
+  <div class="chapter-label" data-chapter="CHAPTER VIII">THE TRANSMISSION</div>
+  <canvas id="blackhole-canvas" aria-hidden="true"></canvas>
+  <div class="contact-inner">
+    <div class="contact-story reveal-text">
+      "You've traveled to the edge of the known universe.<br/>One transmission away from something real."
+    </div>
+    <h2 class="contact-headline">
+      <span class="ch-line" id="ch1">LET'S</span>
+      <span class="ch-line ch-outline" id="ch2">BUILD</span>
+    </h2>
+    <p class="contact-sub reveal-text">
+      Open to internships, collaborations, hackathons, and ambitious problems.
+      If you're building something that matters — I want to be in the room.
+    </p>
+
+    <!--
+      SECURITY: data-contact attributes trigger security.js to
+      decode and inject contact info ONLY on user interaction.
+      Raw email/phone are never in the DOM or HTML source.
+    -->
+    <div class="contact-links" role="list">
+      <a href="#"
+         class="contact-btn magnetic"
+         data-contact="email"
+         role="listitem"
+         aria-label="Send email to Shivam">
+        <span class="cb-icon" aria-hidden="true">📡</span>
+        <span class="cb-text">[ hover to reveal email ]</span>
+        <span class="cb-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="https://github.com/ShivamGawade-XS"
+         class="contact-btn magnetic"
+         target="_blank"
+         rel="noopener noreferrer"
+         role="listitem"
+         aria-label="Visit Shivam's GitHub profile">
+        <span class="cb-icon" aria-hidden="true">⌥</span>
+        <span class="cb-text">github.com/ShivamGawade-XS</span>
+        <span class="cb-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="https://www.linkedin.com/in/shivam-gawade-96a94031b"
+         class="contact-btn magnetic"
+         target="_blank"
+         rel="noopener noreferrer"
+         role="listitem"
+         aria-label="Visit Shivam's LinkedIn profile">
+        <span class="cb-icon" aria-hidden="true">◈</span>
+        <span class="cb-text">linkedin.com/in/shivam-gawade</span>
+        <span class="cb-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="#"
+         class="contact-btn magnetic"
+         data-contact="phone"
+         role="listitem"
+         aria-label="Call Shivam">
+        <span class="cb-icon" aria-hidden="true">◉</span>
+        <span class="cb-text">[ hover to reveal phone ]</span>
+        <span class="cb-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="contact-cta-row">
+      <a href="#"
+         class="btn-primary magnetic big-btn"
+         id="signal-btn"
+         data-contact="email-cta"
+         aria-label="Send Shivam an email">
+        SEND SIGNAL ↗
+      </a>
+      <!--
+        ASSET PLACEHOLDER: Resume PDF
+        1. Export your resume as PDF and save to /assets/resume.pdf
+        2. Replace href="#" with href="assets/resume.pdf"
+        3. The download attribute triggers browser download (no new tab)
+      -->
+      <a href="assets/resume.pdf"
+         class="btn-ghost magnetic big-btn"
+         download="Shivam_Gawade_Resume.pdf"
+         aria-label="Download Shivam's resume PDF">DOWNLOAD CV</a>
+    </div>
+  </div>
+</section>
+
+</main><!-- /main -->
+
+<!-- ═══════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════ -->
+<footer id="footer" role="contentinfo">
+  <div class="footer-left">
+    <span class="footer-logo">SHIVAM GAWADE_</span>
+    <span class="footer-tagline">Architect of Worlds · Pernem, Goa</span>
+  </div>
+  <div class="footer-center">
+    <span class="footer-copy">© 2026 · Engineered from Goa, India</span>
+  </div>
+  <div class="footer-right">
+    <a href="https://github.com/ShivamGawade-XS"
+       class="footer-link"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="GitHub profile">GitHub</a>
+    <a href="https://www.linkedin.com/in/shivam-gawade-96a94031b"
+       class="footer-link"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="LinkedIn profile">LinkedIn</a>
+    <a href="/.well-known/security.txt"
+       class="footer-link"
+       aria-label="Security disclosure policy">Security</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
